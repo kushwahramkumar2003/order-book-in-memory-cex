@@ -1,6 +1,6 @@
 use std::sync::{Arc, Mutex};
 
-use actix_web::{post,get, web::{Data, Json}, HttpResponse, Responder};
+use actix_web::{HttpResponse, Responder, delete, get, post, web::{Data, Json}};
 
 use crate::{orderbook::Orderbook, types::{CreateOrder, DeleteOrder}};
 
@@ -23,7 +23,7 @@ pub async fn get_depth(orderbook:Data<Arc<Mutex<Orderbook>>>)->impl Responder{
     HttpResponse::Ok().json(depth)
 }
 
-#[post("/order")]
+#[delete("/order")]
 pub async fn delete_order(orderbook:Data<Arc<Mutex<Orderbook>>>,order:Json<DeleteOrder>)-> impl Responder{
     let mut locked_orderbook = orderbook.lock().unwrap();
     locked_orderbook.delete_order(order.0);
